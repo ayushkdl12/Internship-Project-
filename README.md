@@ -1,147 +1,90 @@
 # InternSync
 
-The Next Gen Internship Marketplace for Nepal.
+InternSync is an internship marketplace for Nepal that connects students, colleges, and organizations. Students can discover opportunities and manage applications, organizations can publish internships and review candidates, and colleges can support student verification.
 
-##  Technology Stack
+## Features
 
-This platform is built with a robust foundation:
+- **Students:** create a profile, browse and save internships, apply, track application status, and view suggested opportunities.
+- **Organizations:** publish internship openings, review applications, manage interviews, and track active interns.
+- **Colleges:** manage student verification and view application and placement metrics.
+- **Platform:** role-based dashboards, notifications, interview scheduling, and certificate verification.
 
-###  Core Framework
+## Technology
 
-- ** Next.js 16** - The React framework for production with App Router
-- ** TypeScript 5** - Type-safe JavaScript for better developer experience
-- ** Tailwind CSS 4** - Utility-first CSS framework for rapid UI development
+- Next.js 16 with the App Router, React 19, and TypeScript
+- Tailwind CSS 4 and shadcn/ui (Radix UI)
+- Prisma ORM with SQLite
+- NextAuth.js for authentication
+- React Hook Form and Zod for forms and validation
 
-###  UI Components & Styling
+## Getting started
 
-- ** shadcn/ui** - High-quality, accessible components built on Radix UI
-- ** Lucide React** - Beautiful & consistent icon library
-- ** Framer Motion** - Production-ready motion library for React
-- ** Next Themes** - Perfect dark mode in 2 lines of code
+### Prerequisites
 
-###  Forms & Validation
+- [Bun](https://bun.sh/)
+- Node.js compatible with Next.js 16
 
-- ** React Hook Form** - Performant forms with easy validation
-- ** Zod** - TypeScript-first schema validation
-
-###  State Management & Data Fetching
-
-- ** Zustand** - Simple, scalable state management
-- ** TanStack Query** - Powerful data synchronization for React
-- ** Fetch** - Promise-based HTTP request
-
-###  Database & Backend
-
-- ** Prisma** - Next-generation TypeScript ORM
-- ** NextAuth.js** - Complete open-source authentication solution
-
-###  Advanced UI Features
-
-- ** TanStack Table** - Headless UI for building tables and datagrids
-- ** DND Kit** - Modern drag and drop toolkit for React
-- ** Recharts** - Redefined chart library built with React and D3
-- ** Sharp** - High performance image processing
-
-###  Internationalization & Utilities
-
-- ** Next Intl** - Internationalization library for Next.js
-- ** Date-fns** - Modern JavaScript date utility library
-- ** ReactUse** - Collection of essential React hooks for modern development
-
-##  Why InternSync?
-
-- ** Fast Development** - Pre-configured tooling and best practices
-- ** Beautiful UI** - Complete shadcn/ui component library with advanced interactions
-- ** Type Safety** - Full TypeScript configuration with Zod validation
-- ** Responsive** - Mobile-first design principles with smooth animations
-- ** Database Ready** - Prisma ORM configured for rapid backend development
-- ** Auth Included** - NextAuth.js for secure authentication flows
-- ** Data Visualization** - Charts, tables, and drag-and-drop functionality
-- ** i18n Ready** - Multi-language support with Next Intl
-- ** Production Ready** - Optimized build and deployment settings
-
-##  Quick Start
-
-### 1. Prerequisites
-
-Ensure you have [Bun](https://bun.sh/) installed on your machine.
-
-### 2. Install Dependencies
+### Install and configure
 
 ```bash
 bun install
 ```
 
-### 3. Setup Environment
+Create a `.env` file in the project root:
 
-Create a `.env` file based on the provided configuration (ensure `DATABASE_URL` is set).
+```dotenv
+DATABASE_URL="file:./dev.db"
+NEXTAUTH_URL="http://localhost:3000"
+NEXTAUTH_SECRET="replace-with-a-long-random-secret"
+```
 
-### 4. Run Development Server
+The SQLite database file will be created at `prisma/dev.db`. Keep `.env` out of version control.
+
+### Prepare the database and run the app
 
 ```bash
+bun run db:generate
+bun run db:push
 bun run dev
 ```
 
-The application will be available at [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000).
 
-### 5. Database Setup (Optional)
-
-To seed the database with initial data:
+To load the sample users and internship data after preparing the database:
 
 ```bash
-# Push schema to database
-bun run db:push
-
-# Run seed script
-bun prisma db seed
+bun --env-file=.env prisma/seed.ts
 ```
 
-##  Project Structure
+The seed script creates demo accounts with passwords in `prisma/seed.ts`. Use those credentials only for local development.
 
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| `bun run dev` | Start the development server on port 3000 |
+| `bun run build` | Create a production build |
+| `bun run lint` | Run ESLint |
+| `bun run db:generate` | Generate the Prisma client |
+| `bun run db:push` | Apply the Prisma schema to the configured database |
+| `bun run db:migrate` | Create and apply a development migration |
+| `bun run db:reset` | Reset the database and apply migrations |
+
+## Project structure
+
+```text
+prisma/      Database schema, migrations, and seed data
+public/      Static assets
+scripts/     Additional data seeding scripts
+src/app/     Next.js pages, layouts, and API routes
+src/components/  Shared UI and provider components
+src/hooks/   Reusable React hooks
+src/lib/     Authentication, database, and application utilities
 ```
-src/
-├── app/                 # Next.js App Router pages
-├── components/          # Reusable React components
-│   └── ui/             # shadcn/ui components
-├── hooks/              # Custom React hooks
-└── lib/                # Utility functions and configurations
-```
 
-##  Available Features & Components
+## Contributing
 
-This scaffold includes a comprehensive set of modern web development tools:
-
-###  UI Components (shadcn/ui)
-
-- **Layout**: Card, Separator, Aspect Ratio, Resizable Panels
-- **Forms**: Input, Textarea, Select, Checkbox, Radio Group, Switch
-- **Feedback**: Alert, Toast (Sonner), Progress, Skeleton
-- **Navigation**: Breadcrumb, Menubar, Navigation Menu, Pagination
-- **Overlay**: Dialog, Sheet, Popover, Tooltip, Hover Card
-- **Data Display**: Badge, Avatar, Calendar
-
-###  Advanced Data Features
-
-- **Tables**: Powerful data tables with sorting, filtering, pagination (TanStack Table)
-- **Charts**: Beautiful visualizations with Recharts
-- **Forms**: Type-safe forms with React Hook Form + Zod validation
-
-###  Interactive Features
-
-- **Animations**: Smooth micro-interactions with Framer Motion
-- **Drag & Drop**: Modern drag-and-drop functionality with DND Kit
-- **Theme Switching**: Built-in dark/light mode support
-
-###  Backend Integration
-
-- **Authentication**: Ready-to-use auth flows with NextAuth.js
-- **Database**: Type-safe database operations with Prisma
-- **API Client**: HTTP requests with Fetch + TanStack Query
-- **State Management**: Simple and scalable with Zustand
-
-###  Production Features
-
-- **Internationalization**: Multi-language support with Next Intl
-- **Image Optimization**: Automatic image processing with Sharp
-- **Type Safety**: End-to-end TypeScript with Zod validation
-- **Essential Hooks**: 100+ useful React hooks with ReactUse for common patterns
+1. Create a branch for your change.
+2. Install dependencies with `bun install`.
+3. Run `bun run lint` and, for application changes, `bun run build`.
+4. Open a pull request describing the change.
