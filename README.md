@@ -1,5 +1,7 @@
 # InternSync
 
+### The Next-Generation Internship Marketplace for Nepal
+
 InternSync is an internship marketplace for Nepal that connects students, colleges, and organizations. Students can discover opportunities and manage applications, organizations can publish internships and review candidates, and colleges can support student verification.
 
 ## Features
