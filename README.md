@@ -249,12 +249,37 @@ Contributions, suggestions, and feedback are welcome.
 To contribute:
 
 1. Fork the repository.
-2. Create a new feature branch.
-3. Implement your changes.
-4. Commit and push your changes.
+2. Create a focused feature or fix branch.
+3. Implement and test your changes.
+4. Write a clear commit message and push the branch.
 5. Submit a Pull Request.
 
 Please follow the existing project structure and coding conventions when contributing.
+
+### Commit Message Convention
+
+Use the [Conventional Commits](https://www.conventionalcommits.org/) format:
+
+```text
+<type>(<optional scope>): <short description>
+```
+
+Common types include:
+
+- `feat`: Add a new feature
+- `fix`: Resolve a bug
+- `docs`: Update documentation
+- `refactor`: Improve code without changing behavior
+- `test`: Add or update tests
+- `chore`: Update tooling or maintenance tasks
+
+Examples:
+
+```text
+docs(readme): improve contribution guidelines
+feat(internships): add location filters
+fix(auth): handle expired sessions
+```
 
 ---
 
