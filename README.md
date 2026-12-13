@@ -271,4 +271,3 @@ The licensing terms will be defined as the project evolves.
 **InternSync — Connecting Talent with Opportunity.**
 
 Built with the vision of making internship opportunities more accessible and helping connect Nepal's emerging talent with organizations.
-````
